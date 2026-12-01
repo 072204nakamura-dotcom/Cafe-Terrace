@@ -99,7 +99,7 @@
   .c-kind{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;
           letter-spacing:.14em;color:#8F7130;margin-top:3px;}
   .c-desc{font-size:14px;font-weight:400;color:#4E4C45;margin-top:9px;line-height:1.75;}
-  .c-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  .c-prices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
             margin-top:12px;}
   .p-cell{background:var(--paper);border:1px solid var(--line);border-radius:7px;
           text-align:center;padding:7px 2px 6px;}
@@ -175,8 +175,8 @@
   <div class="c-head"><h2>営業日カレンダー</h2><span class="en">Calendar</span><span class="ln"></span></div>
   <div class="months">
     <div>
-      <div class="m-lbl">11月</div>
-      <img src="calendar-2026-11.jpg" alt="2026年11月の営業日カレンダー。バツ印の日がお休みです。">
+      <div class="m-lbl">12月</div>
+      <img src="calendar-2026-12.jpg" alt="2026年12月の営業日カレンダー。バツ印の日がお休みです。">
     </div>
   </div>
   <p class="c-note"><strong>✕の日はお休み</strong>です。営業日は <strong>11:00〜15:30</strong>。<br>
@@ -200,16 +200,16 @@
 const PIZZA=[
   {kind:"定番", name:"Tマルゲリータ",
    d:"トマトとチーズ、バジル。まずはここから。",
-   full:980, half:650, piece:400},
-  {kind:"魚介系", badge:"11月の月替わり", name:"Tいかと明太子クリームのピザ",
-   d:"いかと明太子を、クリームソースで。",
-   full:980, half:650, piece:400},
-  {kind:"肉系", badge:"11月の月替わり", name:"T広島熟成鶏と白葱の和風ピザ",
-   d:"広島熟成鶏と白葱を、和風に。",
-   full:980, half:650, piece:400},
-  {kind:"チーズ系", name:"Tクワトロフォルマッジ",
-   d:"4種のチーズを、贅沢に重ねて。",
-   full:1280, half:880, piece:500},
+   full:1280, half:680},
+  {kind:"魚介系", badge:"12月のピザ", name:"Tペスカトーレ",
+   d:"海老・いか・イタヤ貝を、トマトソースで。",
+   full:1280, half:680},
+  {kind:"魚介系", badge:"12月のピザ", name:"Tシラスと温玉のピザ",
+   d:"シラスと温玉をのせて。",
+   full:1280, half:680},
+  {kind:"肉系", badge:"12月のピザ", name:"Tサルシッチャとブロッコリーのクリームピザ",
+   d:"サルシッチャとブロッコリーを、クリームソースで。",
+   full:1280, half:680},
 ];
 /* ▲▲ ここまで ▲▲ */
 
@@ -268,7 +268,7 @@ function pizzaCard(z){
     <div class="c-prices">
       <div class="p-cell main"><span class="l">フル</span><span class="v">${yen(z.full)}</span></div>
       <div class="p-cell"><span class="l">ハーフ</span><span class="v">${yen(z.half)}</span></div>
-      <div class="p-cell"><span class="l">2切れ</span><span class="v">${yen(z.piece)}</span></div>
+      ${z.piece?`<div class="p-cell"><span class="l">2切れ</span><span class="v">${yen(z.piece)}</span></div>`:""}
     </div>
   </article>`;
 }
